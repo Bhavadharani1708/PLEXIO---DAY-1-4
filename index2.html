@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Factory Machine Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            border: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h2>Machine Details</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <!-- Machine Name -->
+        <label>Machine Name:</label>
+        <input type="text" id="name">
+        <div class="error" id="nameError"></div>
+
+        <!-- Location -->
+        <label>Location:</label>
+        <input type="text" id="location">
+        <div class="error" id="locationError"></div>
+
+        <!-- Status -->
+        <label>Status:</label>
+        <select id="status">
+            <option value="">Select</option>
+            <option>Running</option>
+            <option>Stopped</option>
+            <option>Maintenance</option>
+        </select>
+        <div class="error" id="statusError"></div>
+
+        <!-- Temperature -->
+        <label>Temperature:</label>
+        <input type="number" id="temp">
+        <div class="error" id="tempError"></div>
+
+        <button type="submit">Submit</button>
+
+    </form>
+</div>
+
+<script>
+function validateForm() {
+
+    let name = document.getElementById("name").value;
+    let location = document.getElementById("location").value;
+    let status = document.getElementById("status").value;
+    let temp = document.getElementById("temp").value;
+
+    let valid = true;
+
+    // Clear old errors
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("locationError").innerHTML = "";
+    document.getElementById("statusError").innerHTML = "";
+    document.getElementById("tempError").innerHTML = "";
+
+    // Validation
+    if (name === "") {
+        document.getElementById("nameError").innerHTML = "Enter machine name";
+        valid = false;
+    }
+
+    if (location === "") {
+        document.getElementById("locationError").innerHTML = "Enter location";
+        valid = false;
+    }
+
+    if (status === "") {
+        document.getElementById("statusError").innerHTML = "Select status";
+        valid = false;
+    }
+
+    if (temp === "") {
+        document.getElementById("tempError").innerHTML = "Enter temperature";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
